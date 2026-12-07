@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en" data-type="service" data-radius="soft" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dustin Pigg: physics PhD student working on a polarized lithium source</title>
+<meta name="description" content="Dustin Pigg is a physics PhD student at the University of Kentucky, simulating a polarized lithium-6 and lithium-7 source for the Electron-Ion Collider at Argonne.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dustin Pigg: physics PhD student working on a polarized lithium source">
+<meta property="og:description" content="Physics PhD student at the University of Kentucky, working at Argonne on a polarized lithium source for the Electron-Ion Collider.">
+<meta property="og:url" content="https://pigg35.github.io/">
+<meta property="og:image" content="https://pigg35.github.io/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f6f4f8">
+<link rel="canonical" href="https://pigg35.github.io/">
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wdth,wght@85..100,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #f6f4f8; --p-surface: #ece8f1; --p-ink: #1d1726; --p-muted: #67626f;
+  --p-accent: #5b2a8c; --p-accent-ink: #f6f4f8; --p-action: #5b2a8c; --p-action-ink: #f6f4f8;
+  --p-inv-bg: #1d1726; --p-inv-surface: #292432; --p-inv-ink: #f6f4f8; --p-inv-muted: #9b98a1;
+  --p-inv-accent: #f6f4f8; --p-inv-accent-ink: #1d1726; --p-inv-action: #f6f4f8; --p-inv-action-ink: #1d1726;
+  --font-display: "IBM Plex Sans", system-ui, sans-serif;
+  --font-text: "IBM Plex Sans", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.025em;
+  --display-tracking-xl: -0.035em;
+  --ly-scale: 0.98;
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/picture-develops/moment.js">
+<!-- page CSS: the hero's words on the sky, the about split, the research rows, the interest tiles -->
+<style>
+  /* hero: the words sit high on the right, on the empty sky of the banner (desktop) */
+  @media (min-width: 1024px) { .hero--photo[data-calm="right"] > .wrap > .hero-text { justify-content: flex-start; padding-top: var(--s-7); } }
+  .hero__role { font-size: var(--t-h3); line-height: 1.25; margin-top: var(--s-3); }
+  .hero__lead { margin-top: var(--s-5); }
+  .hero .btn-row { margin-top: var(--s-6); }
+
+  /* about: headshot and links left, the words and tools right */
+  .about-photo { --ratio: 80%; }
+  .about-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--s-5); margin: var(--s-5) 0 0; padding: 0; list-style: none; }
+  .about-links .link { min-height: 44px; }
+  .about-text > p { font-size: var(--t-lead); line-height: 1.5; }
+  /* a phone: two screens, the heading, photograph and links on the first, the words and tools on the second */
+  @media (max-width: 639px) {
+    #about { --hm: 2; }
+    #about .about-grid { flex: 1 1 auto; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); row-gap: calc(var(--padt) + var(--padb) + var(--bar)); }
+    #about .about-photo { --ratio: 112%; }
+  }
+  .about-text h3 { font: 500 var(--t-card)/1.3 var(--font-text); margin-top: var(--s-7); }
+  .tools { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--s-4); margin: var(--s-5) 0 0; padding: 0; list-style: none; }
+  .tools li { display: grid; justify-items: start; gap: var(--s-2); font-size: var(--t-small); font-weight: 500; }
+  .tools .ic { height: 40px; width: auto; }
+  @media (min-width: 640px) and (max-width: 1023px) {
+    #about .about-side { grid-column: 1 / span 5; }
+    .about-photo { --ratio: 100%; }
+    #about .about-text { grid-column: 6 / span 7; }
+    .about-links { grid-template-columns: minmax(0, 1fr); }
+    .tools { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 639px) { .tools { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+  /* research: one entry per row, the words and a picture side by side */
+  .research-row { align-items: start; }
+  .research-row + .research-row { margin-top: var(--s-6); }
+  .entry h3 { font: 500 var(--t-card)/1.3 var(--font-text); margin-top: var(--s-2); }
+  .entry .t-label { color: var(--muted); }
+  .entry p:not(.t-label) { margin-top: var(--s-4); }
+  .frame--white { background: #fff; padding: 0; }
+  .frame--white > .frame__img { object-fit: contain; }
+  .frame--diagram { --ratio: 50%; }
+  .frame--diagram > .frame__img { padding: var(--s-5); }
+  @media (max-width: 1023px) { .frame--diagram { --ratio: 46%; } .frame--diagram > .frame__img { padding: var(--s-2); } }
+  .frame--plot { --ratio: 48%; }
+  .frame--plot > .frame__img { padding: var(--s-3); }
+  /* picture-develops: the SIX beamline photograph */
+  .develop { margin: 0; border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 16 / 9; }
+  .develop > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  @media (min-width: 1024px) {
+    .research-row--flip > .entry { grid-column: 7 / span 6; grid-row: 1; }
+    .research-row--flip > .develop { grid-column: 1 / span 6; grid-row: 1; }
+  }
+  /* a tablet keeps the two previous entries side by side (stacked they would need a third screen) */
+  @media (min-width: 640px) and (max-width: 1023px) {
+    .research-row--pair > .entry { grid-column: 1 / span 6; grid-row: 1; }
+    .research-row--pair > :not(.entry) { grid-column: 7 / span 6; grid-row: 1; }
+    .research-row:not(.research-row--pair) > .entry + * { margin-top: var(--s-5); }
+  }
+  /* a phone: tighter pictures and gaps, so the three entries keep to two screens */
+  @media (max-width: 639px) {
+    .research-row > .entry + * { margin-top: var(--s-4); }
+    .research-row + .research-row { margin-top: var(--s-5); }
+    .entry p:not(.t-label) { margin-top: var(--s-3); }
+    .frame--plot { --ratio: 40%; }
+    .entry h3 { margin-top: var(--s-1); }
+    .frame--diagram { --ratio: 42%; }
+    .develop { aspect-ratio: 2 / 1; }
+  }
+
+  /* interests: title and line above each picture, the pictures on one line */
+  #interests .grid { row-gap: var(--s-4); }
+  #interests .tile { grid-row: span 3; grid-template-rows: subgrid; gap: var(--s-3); }
+  #interests .tile__media { margin-top: var(--s-2); --tile-ratio: 1 / 1; }
+  .img-music { object-position: 0% 50%; }
+  /* a tablet: three tall tiles across, so the row fills its upright screen */
+  @media (min-width: 640px) and (max-width: 1023px) {
+    #interests .grid > .tile.span-4 { grid-column: auto / span 4; }
+    #interests .tile__media { --tile-ratio: 2 / 3; }
+    .img-music { object-position: 45% 50%; }
+  }
+  @media (max-width: 639px) { #interests .tile.span-4 { grid-column: 1 / -1; } }
+</style>
+</head>
+<body>
+<!-- type: service (a personal academic site: people contact or hire him)
+     layout: the owner's own sketch (Website Template/page template.pdf): cover banner with his name, about me,
+             research (current, then two previous projects), personal interests, summary and links
+     deal: hero photo (his banner, the words on the sky), nav nav-split, close close-type, footer footer-columns,
+           rhythm dark-band (#interests), buttons arrow, mark stack,
+           palette: the owner's own purple (#5b2a8c on #f6f4f8), type plex (IBM Plex Sans)
+     moment: picture-develops on the SIX beamline photograph in #research -->
+
+<header class="nav nav--split">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>Dustin Pigg</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#about">About</a></div>
+      <div class="nav__item"><a class="nav__link" href="#research">Research</a></div>
+      <div class="nav__item"><a class="nav__link" href="#interests">Interests</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="mailto:dcpi226@uky.edu">Get in touch</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- cover: the banner photograph, the name on the sky to its right -->
+  <section class="hero hero--photo" data-enter data-calm="right" data-box="none" data-tone="light" aria-labelledby="hero-h">
+    <img class="hero__bg" src="assets/img/banner-2060.jpg" srcset="assets/img/banner-800.jpg 800w, assets/img/banner-1280.jpg 1280w, assets/img/banner-2060.jpg 2060w" sizes="(max-width: 639px) 250vw, (max-width: 1023px) 155vw, 2430px" alt="Dustin Pigg smiling on a wooden pier by the sea at sunset" width="2060" height="763" style="--ly-pos: 50% 50%; --ly-pos-phone: 38% 50%" fetchpriority="high">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__text">
+        <h1 id="hero-h">Dustin Pigg</h1>
+        <p class="hero__role">Physics PhD student, University of Kentucky</p>
+        <p class="hero__lead">I am helping design the first polarized <sup>6,7</sup>Li ion source, tunable between unpolarized, tensor, and vector polarization, as a target source in the Electron-Ion Collider (EIC).</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="mailto:dcpi226@uky.edu">Get in touch<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="about" aria-labelledby="about-h">
+    <div class="wrap">
+      <div class="grid grid--top about-grid">
+        <div class="span-5 about-side">
+          <div class="section-head"><h2 id="about-h">About me</h2></div>
+          <div class="frame frame--photo about-photo">
+            <img class="frame__img" src="assets/img/headshot-1100.jpg" srcset="assets/img/headshot-640.jpg 640w, assets/img/headshot-1100.jpg 1100w" sizes="(max-width: 639px) 480px, (max-width: 1023px) 380px, 519px" alt="Dustin Pigg in a dark suit, crouching on a brick street" width="1100" height="880" loading="lazy" decoding="async">
+          </div>
+          <ul class="about-links">
+            <li><a class="link" href="mailto:dcpi226@uky.edu">Work email</a></li>
+            <li><a class="link" href="mailto:dustypigg@gmail.com">Personal email</a></li>
+            <li><a class="link" href="Dustin-Pigg-CV.pdf">CV (PDF)</a></li>
+            <li><a class="link" href="https://github.com/Pigg35">GitHub</a></li>
+            <li><a class="link" href="https://www.linkedin.com/in/dustinpigg">LinkedIn</a></li>
+          </ul>
+        </div>
+        <div class="span-6 start-7 about-text">
+          <p>I studied physics as an undergraduate at The Ohio State University, and I’m now a PhD student at the University of Kentucky. I’m interested in experimental nuclear and particle physics, and in atomic, molecular and optical physics. My current work is a polarized ⁶Li and ⁷Li source for the Electron-Ion Collider.</p>
+          <h3 id="tools">Tools I use</h3>
+          <ul class="tools">
+            <li><img class="ic" src="assets/icons/python.svg" alt="" loading="lazy" decoding="async" width="40" height="40"><span>Python</span></li>
+            <li><img class="ic" src="assets/icons/latex.svg" alt="" loading="lazy" decoding="async" width="40" height="40"><span>LaTeX</span></li>
+            <li><img class="ic" src="assets/icons/visual-studio-code.svg" alt="" loading="lazy" decoding="async" width="40" height="40"><span>VS Code</span></li>
+            <li><img class="ic" src="assets/icons/zotero.svg" alt="" loading="lazy" decoding="async" width="33" height="40"><span>Zotero</span></li>
+            <li><img class="ic" src="assets/icons/obsidian.svg" alt="" loading="lazy" decoding="async" width="31" height="40"><span>Obsidian</span></li>
+            <li><img class="ic" src="assets/icons/notion.svg" alt="" loading="lazy" decoding="async" width="38" height="40"><span>Notion</span></li>
+            <li><img class="ic" src="assets/icons/claude.svg" alt="" loading="lazy" decoding="async" width="40" height="40"><span>Claude</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section g2" id="research" aria-labelledby="research-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head"><h2 id="research-h">Research</h2></div>
+        <div class="grid research-row">
+          <div class="span-6 entry">
+            <p class="t-label">2026 - Present · University of Kentucky / Argonne National Laboratory</p>
+            <h3>A polarized lithium source for the EIC</h3>
+            <p>The proposed source will consist of a high-temperature oven with an exit aperture, a transverse cooling and magneto-optical trap (MOT) region, optical pumping stage, and RF cavities. By developing fast beam simulations, we compare <sup>6,7</sup>Li exit distributions across various oven apertures. We implement machine learning models to optimize the entire source prior to its construction at ANL.</p>
+          </div>
+          <div class="frame frame--white frame--diagram span-6 start-7">
+            <img class="frame__img" src="assets/img/li-source-1866.jpg" srcset="assets/img/li-source-960.jpg 960w, assets/img/li-source-1866.jpg 1866w" sizes="(max-width: 639px) 342px, (max-width: 1023px) 720px, 628px" alt="Diagram of the source in order: oven, collimator, transverse cooling, 2D MOT, optical pumping, RF cavity and a laser-induced fluorescence polarization analyser" width="1866" height="797" loading="lazy" decoding="async">
+          </div>
+        </div>
+      </div>
+      <div class="group">
+        <div class="grid research-row research-row--pair research-row--flip">
+          <div class="span-6 entry">
+            <p class="t-label">Fall 2024 · Brookhaven National Laboratory</p>
+            <h3>RIXS on RuO₂ at the SIX beamline</h3>
+            <p>At the SIX beamline of the National Synchrotron Light Source-II, we analyzed resonant inelastic X-ray scattering (RIXS) data to investigate the electronic excitations of strained (<em>T</em><sub>c</sub> &approx; 1 K) and unstrained (non-superconducting) RuO<sub>2</sub> to identify their elementary excitations. Our findings sparked a re-analysis of a broad array of other oxides (nickelates, cuprates, and manganites), identifying regularities in the polarons and charge excitations that we began to generalize.</p>
+          </div>
+          <!-- picture-develops: one photograph with a clear subject, half the container wide -->
+          <figure class="develop span-6" data-moment="picture-develops"><img src="assets/img/six-beamline-1021.jpg" srcset="assets/img/six-beamline-640.jpg 640w, assets/img/six-beamline-1021.jpg 1021w" sizes="(max-width: 639px) 342px, (max-width: 1023px) 720px, 628px" alt="The SIX beamline at NSLS-II: a long instrument arm on a curved floor track in a large hall" width="1021" height="637" loading="lazy" decoding="async"></figure>
+        </div>
+        <div class="grid research-row research-row--pair">
+          <div class="span-6 entry">
+            <p class="t-label">2022 - 2025 · The Ohio State University</p>
+            <h3>Solid-state NMR of pyrophosphate salts</h3>
+            <p>As an undergraduate I measured pyrophosphate salts with magic-angle spinning (MAS) solid-state nuclear magnetic resonance (NMR) to determine their structural and dynamic properties, such as the chemical shift tensor, to provide guidelines for the more complex glass spectra of these materials.</p>
+          </div>
+          <div class="frame frame--white frame--plot span-6 start-7">
+            <img class="frame__img" src="assets/img/nmr-spectrum-800.png" alt="A solid-state NMR spectrum: one tall central peak with smaller spinning sidebands on either side" width="800" height="837" loading="lazy" decoding="async">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-inverse" id="interests" style="--hm: 2" aria-labelledby="interests-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="interests-h">Personal interests</h2></div>
+      <div class="grid">
+        <article class="tile span-4">
+          <div class="tile__head"><h3>Soccer</h3></div>
+          <p>I play goalkeeper in local amateur leagues, and I referee both youth and adult matches.</p>
+          <div class="tile__media"><img src="assets/img/soccer-960.jpg" srcset="assets/img/soccer-600.jpg 600w, assets/img/soccer-960.jpg 960w" sizes="(max-width: 639px) 540px, (max-width: 1023px) 520px, 640px" alt="A soccer team in gold shirts posing in front of a goal at sunset" width="960" height="720" loading="lazy" decoding="async"></div>
+        </article>
+        <article class="tile span-4">
+          <div class="tile__head"><h3>Gaming and collecting</h3></div>
+          <p>I collect vintage and modern games, and find great enjoyment in both playing and preserving them.</p>
+          <div class="tile__media"><img src="assets/img/gaming-960.jpg" srcset="assets/img/gaming-600.jpg 600w, assets/img/gaming-960.jpg 960w" sizes="(max-width: 639px) 540px, (max-width: 1023px) 520px, 640px" alt="A boxed copy of The Legend of Zelda for the NES" width="960" height="960" loading="lazy" decoding="async"></div>
+        </article>
+        <article class="tile span-4">
+          <div class="tile__head"><h3>Music</h3></div>
+          <p>Over a decade of playing clarinet, trumpet and various other wind instruments.</p>
+          <div class="tile__media"><img src="assets/img/music-960.jpg" srcset="assets/img/music-600.jpg 600w, assets/img/music-960.jpg 960w" sizes="(max-width: 639px) 540px, (max-width: 1023px) 520px, 640px" alt="Dustin with a sousaphone on his shoulder at marching band practice" width="960" height="627" loading="lazy" decoding="async" class="img-music"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head"><h2 id="close-h">Get in touch</h2><p class="t-lead">I’m a physics PhD student at the University of Kentucky, working on a polarized lithium source for the Electron-Ion Collider. Feel free to reach out to me about research, open positions, or just to chat about soccer or old games.</p></div>
+      <a class="btn btn--primary" href="mailto:dcpi226@uky.edu">Email me<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="stack" aria-hidden="true"></span>Dustin Pigg</a>
+        </div>
+        <div class="span-3 start-7 footer__col"><h3>On this page</h3><ul><li><a href="#about">About me</a></li><li><a href="#research">Research</a></li><li><a href="#interests">Personal interests</a></li></ul></div>
+        <div class="span-3 footer__col"><h3>Links</h3><ul><li><a href="mailto:dustypigg@gmail.com">Personal email</a></li><li><a href="Dustin-Pigg-CV.pdf">CV (PDF)</a></li><li><a href="https://github.com/Pigg35">GitHub</a></li><li><a href="https://www.linkedin.com/in/dustinpigg">LinkedIn</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Dustin Pigg</span>
+        <span>Music photograph by Tim Fouts Photography</span>
+        <span>Product names and logos are trademarks of their owners</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+# Publish only the site itself. Everything else in this folder stays local:
+# the Obsidian note (index.md), the layout sketch and original photos (Website Template/,
+# which hold full-size files and GPS data), the design kit and its check output.
+/*
+!/.gitignore
+!/.nojekyll
+!/README.md
+!/index.html
+!/favicon.svg
+!/share.jpg
+!/Dustin-Pigg-CV.pdf
+!/assets/
+
+# assets: only the files the page loads
+/assets/*
+!/assets/system.css
+!/assets/system.js
+!/assets/img/
+!/assets/icons/
+!/assets/ui/
+!/assets/motion/
+!/assets/layout/
+!/assets/moments/
+
+/assets/icons/*
+!/assets/icons/icon.css
+!/assets/icons/python.svg
+!/assets/icons/latex.svg
+!/assets/icons/visual-studio-code.svg
+!/assets/icons/zotero.svg
+!/assets/icons/obsidian.svg
+!/assets/icons/notion.svg
+!/assets/icons/claude.svg
+
+/assets/ui/*
+!/assets/ui/ui.js
+!/assets/ui/base.css
+!/assets/ui/cards.css
+
+/assets/motion/*
+!/assets/motion/motion.css
+!/assets/motion/motion.js
+
+/assets/layout/*
+!/assets/layout/layout.css
+!/assets/layout/layout.js
+
+/assets/moments/*
+!/assets/moments/moments.js
+!/assets/moments/lib.js
+!/assets/moments/index.json
+!/assets/moments/picture-develops/
+/assets/moments/picture-develops/*
+!/assets/moments/picture-develops/moment.js
+!/assets/moments/picture-develops/moment.css
+!/assets/moments/picture-develops/meta.json

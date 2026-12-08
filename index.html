@@ -132,9 +132,13 @@
   }
 
   /* interests: title and line above each picture, the pictures on one line */
-  #interests .grid { row-gap: var(--s-4); }
-  #interests .tile { grid-row: span 3; grid-template-rows: subgrid; gap: var(--s-3); }
-  #interests .tile__media { margin-top: var(--s-2); --tile-ratio: 1 / 1; }
+  /* each tile a column: title, line, picture. The line grows to fill the tile, so in a row the pictures
+     line up (the tiles of a row are equally tall). No subgrid: Safari sized the pictures from the shared
+     rows and drew them wider or taller than their tiles, over the words and the next tile */
+  #interests .grid { row-gap: var(--s-7); }
+  #interests .tile { display: flex; flex-direction: column; gap: var(--s-3); min-width: 0; }
+  #interests .tile > p { flex: 1 0 auto; }
+  #interests .tile__media { flex: none; width: 100%; margin-top: var(--s-2); --tile-ratio: 1 / 1; }
   /* the crops: the team centred (it stands left of the photograph's middle), Dustin centred in the music photograph */
   .img-soccer { object-position: 23% 50%; }
   .img-music { object-position: 50% 50%; }

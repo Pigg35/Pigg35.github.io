@@ -45,39 +45,57 @@
 <link rel="modulepreload" href="assets/moments/picture-develops/moment.js">
 <!-- page CSS: the hero's words on the sky, the about split, the research rows, the interest tiles -->
 <style>
-  /* hero: the words sit high on the right, on the empty sky of the banner (desktop) */
-  @media (min-width: 1024px) { .hero--photo[data-calm="right"] > .wrap > .hero-text { justify-content: flex-start; padding-top: var(--s-7); } }
+  /* every section as tall as its content (2026-12-08): the kit's fixed one- and two-screen heights left
+     empty screens under short sections and, on a short window, laid a section's last rows over the next */
+  :root { --sec-pad: 88px; }
+  @media (max-width: 639px) { :root { --sec-pad: 64px; } }
+  html { scroll-padding-top: var(--nav); }
+  main > .section:not(.hero), footer.closing { height: auto; min-height: 0; padding: var(--sec-pad) 0; }
+  main > .section:not(.hero) > .wrap, footer.closing > .wrap { height: auto; }
+
+  /* hero: the banner keeps its wide shape under the header (never under it), so the whole head shows and
+     it ends well above the fold; the words sit high on the right, on the empty sky (desktop) */
+  @media (min-width: 1024px) {
+    main > .hero--photo { --banner-h: clamp(520px, 42vw, calc(100svh - var(--nav))); height: auto; min-height: calc(var(--nav) + var(--banner-h)); padding: calc(var(--nav) + var(--s-8)) 0 var(--s-8); background: var(--bg); }
+    .hero--photo > .hero__bg { top: var(--nav); bottom: auto; height: var(--banner-h); }
+    main > .hero--photo > .wrap { height: auto; }
+    .hero--photo[data-calm="right"] > .wrap > .hero-text { justify-content: flex-start; }
+  }
+  /* a tablet or phone: the photograph, then the words, as tall as they are (a short or turned screen never
+     lays the words over About) */
+  @media (max-width: 1023px) {
+    main > .hero--photo { height: auto; min-height: 0; }
+    main > .hero--photo > .wrap { height: auto; }
+  }
   .hero__role { font-size: var(--t-h3); line-height: 1.25; margin-top: var(--s-3); }
   .hero__lead { margin-top: var(--s-5); }
   .hero .btn-row { margin-top: var(--s-6); }
 
   /* about: headshot and links left, the words and tools right */
-  .about-photo { --ratio: 80%; }
+  /* the headshot head to shoes, a 4:5 crop of the original */
+  .about-photo { --ratio: 125%; }
   .about-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--s-5); margin: var(--s-5) 0 0; padding: 0; list-style: none; }
   .about-links .link { min-height: 44px; }
   .about-text > p { font-size: var(--t-lead); line-height: 1.5; }
-  /* a phone: two screens, the heading, photograph and links on the first, the words and tools on the second */
-  @media (max-width: 639px) {
-    #about { --hm: 2; }
-    #about .about-grid { flex: 1 1 auto; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); row-gap: calc(var(--padt) + var(--padb) + var(--bar)); }
-    #about .about-photo { --ratio: 112%; }
-  }
+  @media (max-width: 639px) { #about .about-text { margin-top: var(--s-7); } }
   .about-text h3 { font: 500 var(--t-card)/1.3 var(--font-text); margin-top: var(--s-7); }
-  .tools { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--s-4); margin: var(--s-5) 0 0; padding: 0; list-style: none; }
-  .tools li { display: grid; justify-items: start; gap: var(--s-2); font-size: var(--t-small); font-weight: 500; }
-  .tools .ic { height: 40px; width: auto; }
+  .tools { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--s-5) var(--s-4); margin: var(--s-5) 0 0; padding: 0; list-style: none; }
+  .tools li { display: grid; justify-items: start; gap: var(--s-3); font-size: var(--t-body); font-weight: 500; }
+  .tools .ic { height: 56px; width: auto; }
   @media (min-width: 640px) and (max-width: 1023px) {
     #about .about-side { grid-column: 1 / span 5; }
-    .about-photo { --ratio: 100%; }
     #about .about-text { grid-column: 6 / span 7; }
     .about-links { grid-template-columns: minmax(0, 1fr); }
-    .tools { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .tools { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   }
-  @media (max-width: 639px) { .tools { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 639px) { .tools { grid-template-columns: repeat(4, minmax(0, 1fr)); } .tools .ic { height: 48px; } .tools li { font-size: var(--t-small); } }
 
   /* research: one entry per row, the words and a picture side by side */
   .research-row { align-items: start; }
-  .research-row + .research-row { margin-top: var(--s-6); }
+  .research-row + .research-row { margin-top: var(--s-7); }
+  /* present, then past: one gap between them, no screen break */
+  #research .group + .group { margin-top: var(--s-8); }
+  @media (max-width: 639px) { #research .group + .group { margin-top: var(--s-7); } }
   .entry h3 { font: 500 var(--t-card)/1.3 var(--font-text); margin-top: var(--s-2); }
   .entry .t-label { color: var(--muted); }
   .entry p:not(.t-label) { margin-top: var(--s-4); }
@@ -95,18 +113,19 @@
     .research-row--flip > .entry { grid-column: 7 / span 6; grid-row: 1; }
     .research-row--flip > .develop { grid-column: 1 / span 6; grid-row: 1; }
   }
-  /* a tablet keeps the two previous entries side by side (stacked they would need a third screen) */
+  /* a tablet keeps the two previous entries side by side */
   @media (min-width: 640px) and (max-width: 1023px) {
     .research-row--pair > .entry { grid-column: 1 / span 6; grid-row: 1; }
     .research-row--pair > :not(.entry) { grid-column: 7 / span 6; grid-row: 1; }
     .research-row:not(.research-row--pair) > .entry + * { margin-top: var(--s-5); }
+    .frame--plot { --ratio: 90%; }
   }
-  /* a phone: tighter pictures and gaps, so the three entries keep to two screens */
+  /* a phone: tighter gaps; the spectrum gets a taller frame so the plot stays readable */
   @media (max-width: 639px) {
     .research-row > .entry + * { margin-top: var(--s-4); }
     .research-row + .research-row { margin-top: var(--s-5); }
     .entry p:not(.t-label) { margin-top: var(--s-3); }
-    .frame--plot { --ratio: 40%; }
+    .frame--plot { --ratio: 80%; }
     .entry h3 { margin-top: var(--s-1); }
     .frame--diagram { --ratio: 42%; }
     .develop { aspect-ratio: 2 / 1; }
@@ -116,12 +135,14 @@
   #interests .grid { row-gap: var(--s-4); }
   #interests .tile { grid-row: span 3; grid-template-rows: subgrid; gap: var(--s-3); }
   #interests .tile__media { margin-top: var(--s-2); --tile-ratio: 1 / 1; }
-  .img-music { object-position: 0% 50%; }
-  /* a tablet: three tall tiles across, so the row fills its upright screen */
+  /* the crops: the team centred (it stands left of the photograph's middle), Dustin centred in the music photograph */
+  .img-soccer { object-position: 23% 50%; }
+  .img-music { object-position: 50% 50%; }
+  /* a tablet: three upright tiles across */
   @media (min-width: 640px) and (max-width: 1023px) {
     #interests .grid > .tile.span-4 { grid-column: auto / span 4; }
-    #interests .tile__media { --tile-ratio: 2 / 3; }
-    .img-music { object-position: 45% 50%; }
+    #interests .tile__media { --tile-ratio: 3 / 4; }
+    .img-soccer { object-position: 35% 50%; }
   }
   @media (max-width: 639px) { #interests .tile.span-4 { grid-column: 1 / -1; } }
 </style>
@@ -156,7 +177,7 @@
 <main id="top">
   <!-- cover: the banner photograph, the name on the sky to its right -->
   <section class="hero hero--photo" data-enter data-calm="right" data-box="none" data-tone="light" aria-labelledby="hero-h">
-    <img class="hero__bg" src="assets/img/banner-2060.jpg" srcset="assets/img/banner-800.jpg 800w, assets/img/banner-1280.jpg 1280w, assets/img/banner-2060.jpg 2060w" sizes="(max-width: 639px) 250vw, (max-width: 1023px) 155vw, 2430px" alt="Dustin Pigg smiling on a wooden pier by the sea at sunset" width="2060" height="763" style="--ly-pos: 50% 50%; --ly-pos-phone: 38% 50%" fetchpriority="high">
+    <img class="hero__bg" src="assets/img/banner-2060.jpg" srcset="assets/img/banner-800.jpg 800w, assets/img/banner-1280.jpg 1280w, assets/img/banner-2060.jpg 2060w" sizes="(max-width: 639px) 250vw, (max-width: 1023px) 155vw, 2430px" alt="Dustin Pigg smiling on a wooden pier by the sea at sunset" width="2060" height="763" style="--ly-pos: 50% 25%; --ly-pos-phone: 38% 50%" fetchpriority="high">
     <div class="wrap"><div class="hero-text">
       <div class="hero__text">
         <h1 id="hero-h">Dustin Pigg</h1>
@@ -172,10 +193,10 @@
   <section class="section" id="about" aria-labelledby="about-h">
     <div class="wrap">
       <div class="grid grid--top about-grid">
-        <div class="span-5 about-side">
+        <div class="span-4 about-side">
           <div class="section-head"><h2 id="about-h">About me</h2></div>
           <div class="frame frame--photo about-photo">
-            <img class="frame__img" src="assets/img/headshot-1100.jpg" srcset="assets/img/headshot-640.jpg 640w, assets/img/headshot-1100.jpg 1100w" sizes="(max-width: 639px) 480px, (max-width: 1023px) 380px, 519px" alt="Dustin Pigg in a dark suit, crouching on a brick street" width="1100" height="880" loading="lazy" decoding="async">
+            <img class="frame__img" src="assets/img/headshot-1100.jpg" srcset="assets/img/headshot-640.jpg 640w, assets/img/headshot-1100.jpg 1100w" sizes="(max-width: 639px) 92vw, (max-width: 1023px) 300px, 410px" alt="Dustin Pigg in a dark suit, crouching on a brick street" width="1100" height="1375" loading="lazy" decoding="async">
           </div>
           <ul class="about-links">
             <li><a class="link" href="mailto:dcpi226@uky.edu">Work email</a></li>
@@ -202,7 +223,7 @@
     </div>
   </section>
 
-  <section class="section g2" id="research" aria-labelledby="research-h">
+  <section class="section" id="research" aria-labelledby="research-h">
     <div class="wrap">
       <div class="group">
         <div class="section-head"><h2 id="research-h">Research</h2></div>
@@ -241,14 +262,14 @@
     </div>
   </section>
 
-  <section class="section ground-inverse" id="interests" style="--hm: 2" aria-labelledby="interests-h">
+  <section class="section ground-inverse" id="interests" aria-labelledby="interests-h">
     <div class="wrap">
       <div class="section-head"><h2 id="interests-h">Personal interests</h2></div>
       <div class="grid">
         <article class="tile span-4">
           <div class="tile__head"><h3>Soccer</h3></div>
           <p>I play goalkeeper in local amateur leagues, and I referee both youth and adult matches.</p>
-          <div class="tile__media"><img src="assets/img/soccer-960.jpg" srcset="assets/img/soccer-600.jpg 600w, assets/img/soccer-960.jpg 960w" sizes="(max-width: 639px) 540px, (max-width: 1023px) 520px, 640px" alt="A soccer team in gold shirts posing in front of a goal at sunset" width="960" height="720" loading="lazy" decoding="async"></div>
+          <div class="tile__media"><img src="assets/img/soccer-960.jpg" srcset="assets/img/soccer-600.jpg 600w, assets/img/soccer-960.jpg 960w" sizes="(max-width: 639px) 540px, (max-width: 1023px) 520px, 640px" alt="A soccer team in gold shirts posing in front of a goal at sunset" width="960" height="720" loading="lazy" decoding="async" class="img-soccer"></div>
         </article>
         <article class="tile span-4">
           <div class="tile__head"><h3>Gaming and collecting</h3></div>
